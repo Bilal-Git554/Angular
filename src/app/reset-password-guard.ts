@@ -4,16 +4,20 @@ import { Router } from '@angular/router';
 
 export const resetPasswordGuard: CanActivateFn = (route, state) => {
 
-  const router = inject(Router); 
+  const router = inject(Router);
 
   const token = route.queryParamMap.get('token');
 
   if(token)
   {
     sessionStorage.setItem('Reset_Mode', 'true');
+    sessionStorage.setItem('Reset_Token', token);
+
     return true;
   }
-  
-  return router.parseUrl('/profile');  
-  
+
+  sessionStorage.removeItem('Reset_Mode');
+  sessionStorage.removeItem('Reset_Token');
+
+  return router.parseUrl('/invalid-component');
 };

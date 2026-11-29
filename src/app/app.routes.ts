@@ -14,12 +14,13 @@ import { ForgotPassword } from './forgot-password/forgot-password';
 import { ResetPassword } from './reset-password/reset-password';
 import { Admin_Sign_In } from './admin_sign_in/admin_sign_in';
 import { Profile } from './profile/profile';
+import { resetPasswordGuard } from './reset-password-guard';
 
 export const routes: Routes = [ 
     { path : '' , redirectTo : 'user_sign_in' , pathMatch : 'full' },
     { path : 'user_sign_in' , component : User_Sign_In, canActivate: [guestGuard] },
     { path : 'forgot-password' , component : ForgotPassword },
-    { path : 'reset-password' , component : ResetPassword },
+    { path : 'reset-password' , component : ResetPassword, canActivate: [resetPasswordGuard] },
     { path : 'admin_sign_in' , component : Admin_Sign_In, canActivate: [authGuard] },
     { path : 'profile' , component : Profile, canActivate: [authGuard] },
     { path : 'add-book' , component : AddBook, canActivate: [authGuard] },

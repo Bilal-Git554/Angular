@@ -32,6 +32,20 @@ export class Service
   //For Component Navigtion...
 //===================================================================================================================
 
+constructor()
+{
+  window.addEventListener('storage', (event) =>
+  {
+    if(event.key === 'Token' && event.newValue === null)
+    {
+      this._checkLogIn.set(false);
+      this.router.navigate(['/user_sign_in']);
+    }
+  });
+}
+//To Clear The Tab1 Login Status
+//===================================================================================================================
+
   getBooks()
   {
     return this.http.get<Book_Details[]>(this.bookUrl).subscribe(
@@ -191,18 +205,27 @@ forgot_User(forgot_password : Forgot)
 //For Forgot Password
 //====================================================================================================================
 
-reset_User(reset_password : Send_Password_Token)
+reset_User(reset_password: Send_Password_Token)
 {
-  this.http.post(this.resetUrl,reset_password,{responseType: 'text'}).subscribe({
-    next : (data) =>
-      {
-        alert("Password Reseted Successfully!✅");
-      },
-      error : (err) =>
-      {
-        alert("Password Reset Unsuccessful! Or Session Expired!❌");
-      }   
-  })
+  this.http.post(this.resetUrl, reset_password, {responseType: 'text'}).subscribe({
+
+    next: (data) =>
+    {
+      alert("Password Reseted Successfully!✅");
+
+      localStorage.removeItem('Token');
+
+      this._checkLogIn.set(false);
+
+      this.router.navigate(['/user_sign_in']);
+    },
+
+    error: (err) =>
+    {
+      alert("Password Reset Unsuccessful! Or Session Expired!❌");
+    }
+
+  });
 }
 //For Reset Password
 //====================================================================================================================

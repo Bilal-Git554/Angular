@@ -14,6 +14,7 @@ import { Admin_Sign_In } from './admin_sign_in/admin_sign_in';
 import { Service } from './Services/service';
 import { Profile } from './profile/profile';
 import { OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -39,10 +40,12 @@ export class App implements OnInit
   title = "Megaruf Bilal K"; 
  
   service = inject(Service);
- 
+  router = inject(Router);
+
  routes = [
   { name: 'WHO AM I ❓', path: '/profile' },
   { name: '🧑🏻‍💼👩🏻‍💼 ADD NEW ADMIN', path: '/admin_sign_in'},
+  { name: '🗑 DELETE ADMIN' , path:''},
   { name: '➕ ADD BOOK', path: '/add-book' },
   { name: '✏ UPDATE BOOK', path: '/update-book' },
   { name: '🗑 DELETE BOOK', path: '/delete-book' },

@@ -39,7 +39,6 @@ export class ResetPassword
     };
     
     this.service.reset_User(token_password as Send_Password_Token);
-    this.router.navigate(['/user_sign_in']);
     this.reset.resetForm();
   }
 
