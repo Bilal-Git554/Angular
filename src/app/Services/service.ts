@@ -214,8 +214,10 @@ reset_User(reset_password: Send_Password_Token)
       alert("Password Reseted Successfully!✅");
 
       localStorage.removeItem('Token');
-
       this._checkLogIn.set(false);
+       
+      sessionStorage.removeItem("Reset_Mode");
+      sessionStorage.removeItem("Reset_Token");
 
       this.router.navigate(['/user_sign_in']);
     },

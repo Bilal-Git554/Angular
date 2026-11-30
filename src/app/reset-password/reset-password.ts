@@ -18,13 +18,13 @@ export class ResetPassword
    show_Password = false;
    show_Confirm_Password = false;
 
-  token = this.routerLink.snapshot.queryParamMap.get('token');
+  Urltoken = this.routerLink.snapshot.queryParamMap.get('token');
 
   @ViewChild ("reset_password") reset ! : NgForm;
 
   Reset_Password : Reset =
   {
-    token : this.token || '',
+    token :this.Urltoken || '',
     new_Password : '',
     confirm_Password : ''
   }
@@ -32,14 +32,28 @@ export class ResetPassword
 
   submit()
   {
+    const Sessiontoken = sessionStorage.getItem('Reset_Token');
+
     const token_password =
     {
       token : this.Reset_Password.token,
       new_Password : this.Reset_Password.new_Password
     };
     
+    if(this.Urltoken && Sessiontoken && this.Urltoken === Sessiontoken)
+    {
     this.service.reset_User(token_password as Send_Password_Token);
     this.reset.resetForm();
+    }
+
+    else
+    {
+      alert("Token Mismatch!❌");
+      sessionStorage.removeItem('Reset_Mode');
+      sessionStorage.removeItem('Reset_Token');
+
+      this.service.logOut();
+    }
   }
 
   cancel()
