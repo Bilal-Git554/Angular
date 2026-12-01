@@ -4,9 +4,10 @@
         ATHENAEUM's LIBRARY MANAGEMENT SYSTEM
     </h1>
 
-    <div class="ml-190">
+    <div class="ml-120">
         <button class="bg-blue-800 hover:scale-105 text-white text-lg w-32 py-2 px-4 rounded-md" (click)="toggleDarkMode()">⏾</button>
         <button class="bg-gray-500 hover:scale-105 text-white text-lg w-32 py-2 px-4 ml-5 rounded-md" (click)="toggleLightMode()">☀︎</button>    
+        <button class="bg-yellow-500 hover:scale-105 text-white font-semibold text-lg w-32 py-2 px-4 ml-5 rounded-md">LANGUAGES</button>    
     </div>
 
     <img src="logo.avif" alt="Logo" class="w-12 h-12">
@@ -19,7 +20,7 @@
   @if(service.checkLogIn() && router.url.startsWith('/reset-password') === false && router.url.startsWith('/invalid-component') === false)
  {
     <aside class="basis-75 bg-gray-800 text-white sticky top-16 h-[calc(100vh-4rem)] p-4 overflow-y-auto shrink-0">
-        <h2 class="italic text-lg mb-6 ml-6">
+        <h2 class="font-bold text-lg mb-6 ml-6">
             BOOK DASHBOARD
         </h2>
 

@@ -56,16 +56,19 @@ export class App implements OnInit
  ]
 
 
-ngOnInit() {
+  ngOnInit() 
+  {
     this.toggleDarkMode();
   }
 
-  toggleDarkMode() {
+  toggleDarkMode() 
+  {
     document.body.classList.remove('light-theme');
     document.body.classList.add('dark-theme');
   }
 
-  toggleLightMode() {
+  toggleLightMode() 
+  {
     document.body.classList.remove('dark-theme');
     document.body.classList.add('light-theme');
   }
