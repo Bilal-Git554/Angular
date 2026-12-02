@@ -213,8 +213,7 @@ reset_User(reset_password: Send_Password_Token)
     {
       alert("Password Reseted Successfully!✅");
 
-      localStorage.removeItem('Token');
-      this._checkLogIn.set(false);
+     this.logOut();
        
       sessionStorage.removeItem("Reset_Mode");
       sessionStorage.removeItem("Reset_Token");
@@ -225,6 +224,10 @@ reset_User(reset_password: Send_Password_Token)
     error: (err) =>
     {
       alert("Password Reset Unsuccessful! Or Session Expired!❌");
+      sessionStorage.removeItem('Reset_Mode');
+      sessionStorage.removeItem('Reset_Token');
+      
+      this.router.navigate(['/user_sign_in']);
     }
 
   });

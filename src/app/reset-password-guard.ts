@@ -10,6 +10,8 @@ export const resetPasswordGuard: CanActivateFn = (route, state) => {
 
   if(token)
   {
+    alert("🔵You Have Entered The Reset Password Session So Your Previous Log In Session Will Be Logged Out Automatically!");
+    localStorage.removeItem('Token');
     sessionStorage.setItem('Reset_Mode', 'true');
     sessionStorage.setItem('Reset_Token', token);
 
