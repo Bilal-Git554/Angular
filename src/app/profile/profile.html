@@ -12,13 +12,18 @@
 
 
   <div class="mt-10 mr-30 font-bold">
-    <span>ACCOUNT ROLE  : </span>
+    <span>YOUR ROLE  : </span>
     <span class="text-lg ml-2" [ngClass] = "Role === 'Admin' ? 'bg-amber-400/20  text-amber-300 rounded-md p-2' : 'bg-sky-400/20	text-sky-300 rounded-md p-2' ">{{Role === 'Admin' ? '👑Admin' : '🔷User'}}</span>
   </div>
 
   <div class="mt-10 mr-33 font-bold">
-    <span>ACCOUNT STATUS : </span>
-    <span class="text-lg ml-2" [ngClass] = "Role === 'Admin' ? 'bg-green-400/20  text-green-300 rounded-md p-2' : 'bg-green-400/20	text-green-300 rounded-md p-2' ">● {{Status}}</span>
+    <span>YOUR STATUS : </span>
+    <span class="text-lg ml-2" [ngClass] = "Status === 'Active' ? 'bg-green-400/20  text-green-300 rounded-md p-2' : 'bg-red-400/20	text-red-300 rounded-md p-2' ">● {{Status}}</span>
+  </div>
+
+  <div class="mt-10 mr-47 font-bold">
+    <span>SESSION EXPIRES IN : </span>
+    <span class="text-lg ml-2" [ngClass] = "countdown > 0 ? 'bg-blue-400/20  text-white-300 rounded-md p-2' : 'bg-red-400/20	text-white-300 rounded-md p-2' ">{{display_time ? display_time : '00:00'}}</span>
   </div>
 
 

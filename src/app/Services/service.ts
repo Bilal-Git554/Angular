@@ -166,7 +166,7 @@ alreadyUser(already_user : User_Credentials)
       {
         localStorage.setItem('Token',data.token);
         this._checkLogIn.set(true);
-        this.router.navigate(['add-book']);
+        this.router.navigate(['/profile']);
         alert("User Founded Successfully!✅");
       },
       error : (err) =>
