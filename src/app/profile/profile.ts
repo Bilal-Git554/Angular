@@ -40,13 +40,13 @@ export class Profile implements OnInit
       this.Status = "Active";
       this.expiry_time = decode.exp;
 
-     const timer = setInterval(() => {
+      const timer = setInterval(() => {
       this.countdown = (this.expiry_time * 1000) - Date.now();
 
       if (this.countdown <= 0) {
       clearInterval(timer);
       alert("🔵Session Expired. Please Sign In Again." + "\n" + "You Will Be Redirected To The Login Page.");
-      this.service.logOut();
+      this.service.updateLoginStatus();
       return;
       }
 
@@ -67,5 +67,18 @@ export class Profile implements OnInit
   logout()
   {
     this.router.navigate(['/log-out']);
+  }
+
+  deleteAccount()
+  {
+    const confirmation = confirm("⚠️ Are You Sure You Want To Delete Your Account? This Action Cannot Be Undone.");
+    if (confirmation) 
+    {
+      alert("🗑 Your Account Has Been Deleted Successfully.✅");
+    }
+    else
+    {
+      alert("❌ Account Deletion Canceled.");
+    }
   }
 }

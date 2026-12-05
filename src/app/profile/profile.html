@@ -26,8 +26,9 @@
     <span class="text-lg ml-2" [ngClass] = "countdown > 0 ? 'bg-blue-400/20  text-white-300 rounded-md p-2' : 'bg-red-400/20	text-white-300 rounded-md p-2' ">{{display_time ? display_time : '00:00'}}</span>
   </div>
 
-
+   <div>
     <button class="bg-blue-500 p-3 mt-10 mr-3 mb-5 text-white rounded-md hover:scale-105" (click)="back()">BACK</button>
     <button class="bg-red-500 p-3 mt-10 mr-3 ml-5 mb-5 text-white rounded-md hover:scale-105" (click)="logout()">LOGOUT</button>
-
+    <button class="bg-violet-500 p-3 mt-10 mr-3 ml-5 mb-5 text-white rounded-md hover:scale-105" (click)="deleteAccount()">DELETE ACCOUNT</button>
+   </div>
 </div>
