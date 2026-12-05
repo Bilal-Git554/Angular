@@ -54,7 +54,7 @@ export class DeleteBook
   deleteBook()
  {
   const book_Id = this.Book_Details.book_Id;
-  this.service.deleteBookby_Id(book_Id).subscribe({
+  this.service.deleteBookby_Id(book_Id)?.subscribe({
   next: () =>
   {
     alert("Book Deleted Successfully!🚮");

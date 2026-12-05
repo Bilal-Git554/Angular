@@ -44,6 +44,7 @@ export class ResetPassword
     {
     this.service.reset_User(token_password as Send_Password_Token);
     this.reset.resetForm();
+    return null;
     }
 
     else
@@ -52,7 +53,8 @@ export class ResetPassword
       sessionStorage.removeItem('Reset_Mode');
       sessionStorage.removeItem('Reset_Token');
 
-      this.service.logOut();
+      this.service.updateLoginStatus();
+      return null;
     }
   }
 

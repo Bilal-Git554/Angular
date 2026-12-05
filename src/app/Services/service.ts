@@ -40,10 +40,21 @@ constructor()
     {
       this._checkLogIn.set(false);
       this.router.navigate(['/user_sign_in']);
+      return ;
     }
   });
 }
-//To Clear The Tab1 Login Status
+//To Clear The Tab1 Login Status From Tab
+//===================================================================================================================
+
+updateLoginStatus()
+{
+  localStorage.removeItem('Token');
+  this._checkLogIn.set(false);
+  this.router.navigate(['/user_sign_in']);
+  return ;
+}
+
 //===================================================================================================================
 
   getBooks()
@@ -52,13 +63,13 @@ constructor()
       {
         next : (data) =>
         {
-          this._bookApi.set(data);
+          return this._bookApi.set(data);
         },
         error : (err) =>
         {
-          alert("Unable To Fetch The Books!❌");
+          return alert("Unable To Fetch The Books!❌");
         }
-      }
+    }
     )  
   }
 
@@ -72,6 +83,7 @@ addBook(new_Book: Add_Book_Details)
   {
     alert("Can't Find The Token!");
     this.router.navigate(['/user_sign_in']);
+    return null;
   }
   return this.http.post<Add_Book_Details>(this.bookUrl,new_Book,
     {
@@ -95,19 +107,30 @@ addBook(new_Book: Add_Book_Details)
   
 deleteBookby_Id(delete_book : number)
   {
-    const token = localStorage.getItem('Token');
-    if(!token)
+    const confirmation = confirm("⚠️ Are You Sure You Want To Delete This Book?");
+    if (confirmation) 
     {
+     const token = localStorage.getItem('Token');
+     if(!token)
+     {
       alert("Can't Find The Token!");
       this.router.navigate(['/user_sign_in']);
-    }
-    return this.http.post(`${this.bookUrl}/delete/${delete_book}`,{},
+      return null;
+     }
+      return this.http.post(`${this.bookUrl}/delete/${delete_book}`,{},
       {
         headers:
         {
           Authorization: `Bearer ${token}`
         }
-      });
+      });  
+    }
+    else
+    {
+      alert("❌ Book Deletion Cancelled.");
+      return null;
+    }
+    
   }
 
 //Deleting The Book By The Id...
@@ -115,19 +138,29 @@ deleteBookby_Id(delete_book : number)
 
   updateBookby_Id (update_book : Add_Book_Details)
   {
-    const token = localStorage.getItem('Token');
-    if(!token)
+    const confirmation = confirm("⚠️ Are You Sure You Want To Update This Book?");
+    if (confirmation) 
     {
+     const token = localStorage.getItem('Token');
+     if(!token)
+     {
       alert("Can't Find The Token!");
       this.router.navigate(['/user_sign_in']);
-    }
-    return this.http.put(`${this.bookUrl}/${update_book.book_Id}`,update_book,
+      return null;
+     }
+      return this.http.put(`${this.bookUrl}/${update_book.book_Id}`,update_book,
       {
         headers:
         {
           Authorization: `Bearer ${token}`
         }
       });
+    }
+    else
+    {
+     alert("❌ Book Updation Cancelled.");
+     return null;
+    }
   }
 
 //Updating The Book By The Id...
@@ -138,12 +171,11 @@ wholeStock()
   return this.http.get<Whole_Stock>(this.stockUrl).subscribe({
    next : (data) =>
    {
-    this._stockApi.set(data);
-    true;
+    return this._stockApi.set(data);
    },
    error : (err) =>
    {
-    alert("Unable To Fetch The Stock!❌");
+    return alert("Unable To Fetch The Stock!❌");
    }
   })
 }
@@ -166,12 +198,12 @@ alreadyUser(already_user : User_Credentials)
       {
         localStorage.setItem('Token',data.token);
         this._checkLogIn.set(true);
-        this.router.navigate(['/profile']);
         alert("User Founded Successfully!✅");
+        return this.router.navigate(['/profile']);
       },
       error : (err) =>
       {
-        alert("User Not Found! Or Incorrect Password!❌");
+        return alert("User Not Found! Or Incorrect Password!❌");
       }
     });
 }
@@ -181,10 +213,18 @@ alreadyUser(already_user : User_Credentials)
 
 logOut()
 {
-  localStorage.removeItem('Token');
-  this._checkLogIn.set(false);
-  this.router.navigate(['user_sign_in']);
-  alert("Logged Out Successfully!✅");
+  const confirmation = confirm("⚠️ Are You Sure You Want To Log Out From Your Account?");
+    if (confirmation) 
+    {
+      localStorage.removeItem('Token');
+      this._checkLogIn.set(false);
+      alert("Logged Out Successfully!✅");
+      return this.router.navigate(['user_sign_in']); 
+    }
+    else
+    {
+      return alert("❌ Log Out Cancelled.");
+    }
 }
 //For Log Out
 //====================================================================================================================
@@ -194,11 +234,11 @@ forgot_User(forgot_password : Forgot)
   this.http.post(this.forgotUrl, forgot_password, { responseType: 'text' }).subscribe({
     next : (data) =>
     {
-      alert("User Founded!");
+      return alert("User Founded!");
     },
     error : (err) =>
     {
-      alert("User Not Founded!");
+      return alert("User Not Founded!");
     }
   })
 }
@@ -213,12 +253,10 @@ reset_User(reset_password: Send_Password_Token)
     {
       alert("Password Reseted Successfully!✅");
 
-     this.logOut();
-       
       sessionStorage.removeItem("Reset_Mode");
       sessionStorage.removeItem("Reset_Token");
-
-      this.router.navigate(['/user_sign_in']);
+      
+      this.updateLoginStatus();
     },
 
     error: (err) =>
@@ -227,7 +265,7 @@ reset_User(reset_password: Send_Password_Token)
       sessionStorage.removeItem('Reset_Mode');
       sessionStorage.removeItem('Reset_Token');
       
-      this.router.navigate(['/user_sign_in']);
+      this.updateLoginStatus();
     }
 
   });
@@ -242,7 +280,7 @@ admin_Sign_Up(Admin_Credentials : Admin)
     {
       alert("Can't Find The Token!");
       this.router.navigate(['/user_sign_in']);
-      return;
+      return null;
     }
 
    return this.http.post<Admin>(this.admin_sign_in_Url,Admin_Credentials,
