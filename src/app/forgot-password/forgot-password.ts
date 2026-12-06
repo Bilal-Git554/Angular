@@ -17,7 +17,7 @@ export class ForgotPassword
   service = inject (Service);
 
   User_Recovery = new FormGroup({
-     email : new FormControl('',[Validators.email,Validators.required])
+     email : new FormControl('',[Validators.email,Validators.required,Validators.pattern(/^[a-zA-Z0-9._%+-]+@(gmail|yahoo|email)\.com$/)])
   })
 
   reset_password()

@@ -14,13 +14,13 @@
     @let new_user_email = Sign_In_Up.controls.user_Email;
     @if(new_user_email.errors && new_user_email.dirty)
     {
-      @if(new_user_email.errors['email'])
-      {
-        <p class="text-red-500">Enter A Valid Email Address!</p>
-      }
       @if(new_user_email.errors['required'])
       {
         <p class="text-red-500">This Field Is Mandatory!</p>
+      }
+      @if(new_user_email.errors['pattern'] || new_user_email.errors['email'])
+      {
+        <p class="text-red-500">Enter A Valid Email Address!</p>
       }
     }
   </div>
@@ -63,7 +63,7 @@
   </div>
   
   <div class="mt-5 mb-5">
-    <button [class]="Sign_In_Up.invalid ? 'bg-red-500 p-3 rounded-md hover:scale-105' : 'bg-blue-500 p-3 rounded-md hover:scale-105' " 
+    <button [class]="Sign_In_Up.invalid ? 'bg-red-500 p-3 rounded-md hover:scale-105' : 'bg-green-500 p-3 rounded-md hover:scale-105' " 
     [disabled]="Sign_In_Up.invalid " (click) = "New_User_Submit()">SIGN UP</button>
     <button class="bg-blue-500 p-3 rounded-md ml-5 hover:scale-105" (click) = "Already_User()">ALREADY A USER</button>
   </div>
@@ -88,13 +88,13 @@
     @let already_user_email = Sign_In_Up.controls.user_Email;
     @if(already_user_email.errors && already_user_email.dirty)
     {
-       @if(already_user_email.errors['email'])
-      {
-        <p class="text-red-500">Enter A Valid Email Address!</p>
-      }
       @if(already_user_email.errors['required'])
       {
         <p class="text-red-500">This Field Is Mandatory!</p>
+      }
+      @if(already_user_email.errors['pattern'] || already_user_email.errors['email'])
+      {
+        <p class="text-red-500">Enter A Valid Email Address!</p>
       }
     }
   
@@ -140,7 +140,7 @@
   </div>
   
   <div class="mt-5 mb-5">
-    <button [class]="Sign_In_Up.invalid ? 'bg-red-500 p-3 rounded-md hover:scale-105' : 'bg-blue-500 p-3 rounded-md hover:scale-105' " 
+    <button [class]="Sign_In_Up.invalid ? 'bg-red-500 p-3 rounded-md hover:scale-105' : 'bg-green-500 p-3 rounded-md hover:scale-105' " 
     [disabled]="Sign_In_Up.invalid" (click) = "Already_User_Submit()">SIGN IN</button>
     <button class="bg-blue-500 p-3 rounded-md ml-5 hover:scale-105" (click) = "New_User()">NEW USER</button>
     <button class="bg-yellow-500 p-3 rounded-md ml-5 hover:scale-105" (click) = "forgot_password()">FORGOT PASSWORD</button>

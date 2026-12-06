@@ -20,7 +20,7 @@ export class User_Sign_In
 
 
   Sign_In_Up = this.form.group({
-    user_Email : this.form.control('',[Validators.email,Validators.required]),
+    user_Email : this.form.control('',[Validators.email,Validators.required,Validators.pattern(/^[a-zA-Z0-9._%+-]+@(gmail|yahoo|email)\.com$/)]),
     user_Password : this.form.control('',[Validators.required,Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).+$/)])
   })
 

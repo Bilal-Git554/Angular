@@ -22,7 +22,7 @@ export class Admin_Sign_In
   show_Password = false;
 
   New_Admin_Sign_Up = new FormGroup({
-    admin_Email : new FormControl('',[Validators.email,Validators.required]),
+    admin_Email : new FormControl('',[Validators.email,Validators.required,Validators.pattern(/^[a-zA-Z0-9._%+-]+@(gmail|yahoo|email)\.com$/)]),
     admin_Password : new FormControl('',[Validators.required,Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).+$/)])
   })
 

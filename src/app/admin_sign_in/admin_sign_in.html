@@ -14,14 +14,14 @@
    @let admin_email = New_Admin_Sign_Up.controls.admin_Email;
    @if(admin_email.errors && admin_email.dirty)
    {
-     @if(admin_email.errors['email'])
-     {
-        <p class="text-red-500">Enter A Valid Email Address!</p>
-     }
-     
+    
      @if(admin_email.errors['required'])
      {
         <p class="text-red-500">This Field Is Mandatory!</p>
+     }
+     @if(admin_email.errors['pattern'] || admin_email.errors['email'])
+     {
+        <p class="text-red-500">Enter A Valid Email Address!</p>
      }
    }
 
@@ -71,7 +71,7 @@
 <div>
 <button [class]="New_Admin_Sign_Up.invalid ? 'bg-red-500 p-3 rounded-md hover:scale-105' : 'bg-blue-500 p-3 rounded-md hover:scale-105' " 
 [disabled]="New_Admin_Sign_Up.invalid" (click) = "submit()">ADD ADMIN</button>
-<button class="bg-red-500 p-3 mt-5 ml-10 mb-5 rounded-md hover:scale-105" (click)="cancel()">CANCEL</button>
+<button class="bg-gray-500 p-3 mt-5 ml-10 mb-5 rounded-md hover:scale-105" (click)="cancel()">CANCEL</button>
 </div>
 
 </div>
