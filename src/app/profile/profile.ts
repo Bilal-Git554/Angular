@@ -7,10 +7,11 @@ import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { ChangeDetectorRef } from '@angular/core';
 import { Service } from '../Services/service';
+import { DeleteAccount } from '../delete-account/delete-account';
 
 @Component({
   selector: 'app-profile',
-  imports: [NgClass],
+  imports: [NgClass, DeleteAccount],
   templateUrl: './profile.html',
   styleUrl: './profile.css',
 })
@@ -69,16 +70,10 @@ export class Profile implements OnInit
     this.router.navigate(['/log-out']);
   }
 
-  deleteAccount()
+  navigationTodeleteAccount()
   {
-    const confirmation = confirm("⚠️ Are You Sure You Want To Delete Your Account? This Action Cannot Be Undone.");
-    if (confirmation) 
-    {
-      alert("🗑 Your Account Has Been Deleted Successfully.✅");
-    }
-    else
-    {
-      alert("❌ Account Deletion Canceled.");
-    }
-  }
+   alert("⚠️ You Will Be Redirected To The Account Deletion Page.");
+   this.router.navigate(['/delete-account']);
+  }  
+  
 }

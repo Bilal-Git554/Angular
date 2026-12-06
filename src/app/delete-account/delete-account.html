@@ -1,0 +1,29 @@
+<div class="text-white text-center border border-white rounded-lg">
+
+  <h1 class="text-2xl m-5">🚮 DELETE ACCOUNT</h1>
+
+  <div [formGroup] = "delete_Account">
+
+    <label for="email">Enter Your Email :</label>
+    <input type="email"  class="rounded-md w-90 border border-white p-3 mt-7 ml-7 mb-5 bg-gray-800 text-white" formControlName="email">
+    @let check = delete_Account.controls.email;
+    @if(check.errors && check.dirty)
+    {
+        @if(check.errors['required'])
+        {
+            <p class="text-red-500">This Field Is Required!</p>
+        }
+        @if(check.errors['pattern'] || check.errors['email'])
+        {
+            <p class="text-red-500">Enter A Valid Email Address!</p>
+
+        }
+    }
+  </div>
+
+   <div>
+       <button  [class]="delete_Account.invalid ?'bg-red-500 p-3 rounded-md hover:scale-105' : 'bg-green-500 p-3 rounded-md hover:scale-105'" (click) = "deleteAccount()">SUBMIT</button>
+       <button class="bg-gray-500 p-3 rounded-md mb-7 mt-5 ml-5 hover:scale-105" (click) = "cancel()">CANCEL</button>
+   </div>
+
+</div>
