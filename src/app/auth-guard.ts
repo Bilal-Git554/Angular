@@ -19,7 +19,7 @@ export const authGuard: CanActivateFn = (route, state) => {
 
     sessionStorage.removeItem('Reset_Mode');
     sessionStorage.removeItem('Reset_Token');
-    service.logOut();
+    service.updateLoginStatus();
   }//Dedicated Only For The Reset-Password
 
 
