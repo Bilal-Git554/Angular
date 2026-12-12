@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { Add_Book_Details, Book_Details, Jwt_Response, User_Credentials, Whole_Stock, Forgot, Send_Password_Token, Admin } from '../../Model';
+import { Add_Book_Details, Book_Details, Jwt_Response, User_Credentials, Whole_Stock, Forgot, Send_Password_Token, Admin } from '../Model/Model';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 
@@ -78,21 +78,7 @@ updateLoginStatus()
 
 addBook(new_Book: Add_Book_Details)
 {
-  const token = localStorage.getItem('Token');
-  if(!token)
-  {
-    alert("Can't Find The Token!");
-    this.router.navigate(['/user_sign_in']);
-    return null;
-  }
-  return this.http.post<Add_Book_Details>(this.bookUrl,new_Book,
-    {
-      headers: 
-      {
-        Authorization: `Bearer ${token}`
-      }
-    }
-  );
+  return this.http.post<Add_Book_Details>(this.bookUrl,new_Book);
 }
 //Adding Book To The Backend With The Bearer Token...
 //===================================================================================================================
@@ -110,20 +96,7 @@ deleteBookby_Id(delete_book : number)
     const confirmation = confirm("⚠️ Are You Sure You Want To Delete This Book?");
     if (confirmation) 
     {
-     const token = localStorage.getItem('Token');
-     if(!token)
-     {
-      alert("Can't Find The Token!");
-      this.router.navigate(['/user_sign_in']);
-      return null;
-     }
-      return this.http.post(`${this.bookUrl}/delete/${delete_book}`,{},
-      {
-        headers:
-        {
-          Authorization: `Bearer ${token}`
-        }
-      });  
+      return this.http.post(`${this.bookUrl}/delete/${delete_book}`,{});  
     }
     else
     {
@@ -141,20 +114,8 @@ deleteBookby_Id(delete_book : number)
     const confirmation = confirm("⚠️ Are You Sure You Want To Update This Book?");
     if (confirmation) 
     {
-     const token = localStorage.getItem('Token');
-     if(!token)
-     {
-      alert("Can't Find The Token!");
-      this.router.navigate(['/user_sign_in']);
-      return null;
-     }
-      return this.http.put(`${this.bookUrl}/${update_book.book_Id}`,update_book,
-      {
-        headers:
-        {
-          Authorization: `Bearer ${token}`
-        }
-      });
+     
+      return this.http.put(`${this.bookUrl}/${update_book.book_Id}`,update_book);
     }
     else
     {
@@ -275,21 +236,8 @@ reset_User(reset_password: Send_Password_Token)
 
 admin_Sign_Up(Admin_Credentials : Admin)
 {
-  const token = localStorage.getItem('Token');
-    if(!token)
-    {
-      alert("Can't Find The Token!");
-      this.router.navigate(['/user_sign_in']);
-      return null;
-    }
 
-   return this.http.post<Admin>(this.admin_sign_in_Url,Admin_Credentials,
-   {
-    headers :
-    {
-      Authorization : `Bearer ${token}`
-    }
-   });
+  return this.http.post<Admin>(this.admin_sign_in_Url,Admin_Credentials);
 }
 //For New Admin Sign Up
 //====================================================================================================================

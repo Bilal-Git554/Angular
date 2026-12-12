@@ -1,6 +1,6 @@
 import { Component, ViewChild, inject } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { Book_Details } from '../../Model';
+import { Book_Details } from '../Model/Model';
 import { Service } from '../Services/service';
 
 @Component({

@@ -1,6 +1,6 @@
 import { CanActivateFn } from '@angular/router';
 import { inject } from '@angular/core';
-import { Service } from './Services/service';
+import { Service } from '../Services/service';
 import { Router } from '@angular/router';
 
 export const guestGuard: CanActivateFn = (route, state) => {

@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Service } from '../Services/service';
-import { Forgot } from '../../Model';
+import { Forgot } from '../Model/Model';
 
 @Component({
   selector: 'app-forgot-password',

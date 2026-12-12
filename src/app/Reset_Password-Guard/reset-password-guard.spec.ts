@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { CanActivateFn } from '@angular/router';
-
 import { resetPasswordGuard } from './reset-password-guard';
 
 describe('resetPasswordGuard', () => {

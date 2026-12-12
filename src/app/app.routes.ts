@@ -7,14 +7,14 @@ import { StockAvail } from './stock-avail/stock-avail';
 import { SearchBook } from './search-book/search-book';
 import { InvalidComponent } from './invalid-component/invalid-component';
 import { ViewAllBook } from './view-all-book/view-all-book';
-import { authGuard } from './auth-guard';
+import { authGuard } from './Auth_Guard/auth-guard';
 import { LogOut } from './log-out/log-out';
 import { guestGuard } from './guest-guard';
 import { ForgotPassword } from './forgot-password/forgot-password';
 import { ResetPassword } from './reset-password/reset-password';
 import { Admin_Sign_In } from './admin_sign_in/admin_sign_in';
 import { Profile } from './profile/profile';
-import { resetPasswordGuard } from './reset-password-guard';
+import { resetPasswordGuard } from './Reset_Password-Guard/reset-password-guard';
 import { DeleteAccount } from './delete-account/delete-account';
 
 export const routes: Routes = [ 

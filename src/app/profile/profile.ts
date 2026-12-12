@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { jwtDecode } from 'jwt-decode';
 import { OnInit } from '@angular/core';
-import { Jwt_Decode } from '../../Model';
+import { Jwt_Decode } from '../Model/Model';
 import { NgClass } from '@angular/common';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';

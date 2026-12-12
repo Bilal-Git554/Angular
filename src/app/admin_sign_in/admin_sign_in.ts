@@ -3,7 +3,7 @@ import { ReactiveFormsModule, Validators, FormGroup, FormControl } from '@angula
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Service } from '../Services/service';
-import { Admin } from '../../Model';
+import { Admin } from '../Model/Model';
 
 
 @Component({

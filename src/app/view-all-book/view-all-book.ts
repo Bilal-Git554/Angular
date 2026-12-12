@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { Book_Details } from '../../Model';
+import { Book_Details } from '../Model/Model';
 import { OnInit, inject } from '@angular/core';
 import { Service } from '../Services/service';
 

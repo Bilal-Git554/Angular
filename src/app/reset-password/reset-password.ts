@@ -1,7 +1,7 @@
 import { Component, inject, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
-import { Reset, Send_Password_Token } from '../../Model';
+import { Reset, Send_Password_Token } from '../Model/Model';
 import { Service } from '../Services/service';
 
 @Component({
