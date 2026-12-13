@@ -9,7 +9,7 @@ import { InvalidComponent } from './invalid-component/invalid-component';
 import { ViewAllBook } from './view-all-book/view-all-book';
 import { authGuard } from './Auth_Guard/auth-guard';
 import { LogOut } from './log-out/log-out';
-import { guestGuard } from './guest-guard';
+import { guestGuard } from './Guest_Guard/guest-guard';
 import { ForgotPassword } from './forgot-password/forgot-password';
 import { ResetPassword } from './reset-password/reset-password';
 import { Admin_Sign_In } from './admin_sign_in/admin_sign_in';
