@@ -37,6 +37,30 @@ export class App implements OnInit
   ngOnInit() 
   {
     this.toggleDarkMode();
+    const role = this.service.roleFinder();
+    if (role === 'Admin') 
+    {
+     this.routes = [
+      { name: 'WHO AM I ❓', path: '/profile' },
+      { name: '🧑🏻‍💼👩🏻‍💼 ADD NEW ADMIN', path: '/admin_sign_in'},
+      { name: '➕ ADD BOOK', path: '/add-book' },
+      { name: '✏ UPDATE BOOK', path: '/update-book' },
+      { name: '🗑 DELETE BOOK', path: '/delete-book' },
+      { name: '🔍 SEARCH BOOK', path: '/search-book'},
+      { name: '📚 VIEW ALL BOOKS' , path: '/view-all-book'},
+      { name: '📦 STOCK AVAILABILITY', path: '/stock-avail'}
+     ]
+    }
+
+    else if(role === 'User')
+    {
+      this.routes = [
+        { name: 'WHO AM I ❓', path: '/profile' },
+        { name: '🔍 SEARCH BOOK', path: '/search-book'},
+        { name: '📚 VIEW ALL BOOKS' , path: '/view-all-book'},
+        { name: '📦 STOCK AVAILABILITY', path: '/stock-avail'}
+      ]
+    }
   }
 
   toggleDarkMode() 

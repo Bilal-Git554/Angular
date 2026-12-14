@@ -242,4 +242,14 @@ admin_Sign_Up(Admin_Credentials : Admin)
 //For New Admin Sign Up
 //====================================================================================================================
 
+roleFinder()
+{
+  const token = this.checkLogIn() ? localStorage.getItem('Token') : null;
+  if(token !== null)
+  {
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    return payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
+  }
+  return null;
+}
 }
