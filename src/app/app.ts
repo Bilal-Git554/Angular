@@ -17,51 +17,44 @@ import { Router } from '@angular/router';
 })
 export class App implements OnInit
 {
-  title = "Megaruf Bilal K"; 
- 
   service = inject(Service);
   router = inject(Router);
 
- routes = [
-  { name: 'WHO AM I ❓', path: '/profile' },
-  { name: '🧑🏻‍💼👩🏻‍💼 ADD NEW ADMIN', path: '/admin_sign_in'},
-  { name: '➕ ADD BOOK', path: '/add-book' },
-  { name: '✏ UPDATE BOOK', path: '/update-book' },
-  { name: '🗑 DELETE BOOK', path: '/delete-book' },
-  { name: '🔍 SEARCH BOOK', path: '/search-book'},
-  { name: '📚 VIEW ALL BOOKS' , path: '/view-all-book'},
-  { name: '📦 STOCK AVAILABILITY', path: '/stock-avail'}
- ]
+ get routes() 
+ {
+  const role = this.service.roleFinder();
 
-
-  ngOnInit() 
+  if (role === 'Admin') 
   {
-    this.toggleDarkMode();
-    const role = this.service.roleFinder();
-    if (role === 'Admin') 
-    {
-     this.routes = [
+    return [
       { name: 'WHO AM I ❓', path: '/profile' },
-      { name: '🧑🏻‍💼👩🏻‍💼 ADD NEW ADMIN', path: '/admin_sign_in'},
+      { name: '🧑🏻‍💼👩🏻‍💼 ADD NEW ADMIN', path: '/admin_sign_in' },
       { name: '➕ ADD BOOK', path: '/add-book' },
       { name: '✏ UPDATE BOOK', path: '/update-book' },
       { name: '🗑 DELETE BOOK', path: '/delete-book' },
-      { name: '🔍 SEARCH BOOK', path: '/search-book'},
-      { name: '📚 VIEW ALL BOOKS' , path: '/view-all-book'},
-      { name: '📦 STOCK AVAILABILITY', path: '/stock-avail'}
-     ]
-    }
-
-    else if(role === 'User')
-    {
-      this.routes = [
-        { name: 'WHO AM I ❓', path: '/profile' },
-        { name: '🔍 SEARCH BOOK', path: '/search-book'},
-        { name: '📚 VIEW ALL BOOKS' , path: '/view-all-book'},
-        { name: '📦 STOCK AVAILABILITY', path: '/stock-avail'}
-      ]
-    }
+      { name: '🔍 SEARCH BOOK', path: '/search-book' },
+      { name: '📚 VIEW ALL BOOKS', path: '/view-all-book' },
+      { name: '📦 STOCK AVAILABILITY', path: '/stock-avail' }
+    ];
   }
+
+  if (role === 'User') {
+    return [
+      { name: 'WHO AM I ❓', path: '/profile' },
+      { name: '🔍 SEARCH BOOK', path: '/search-book' },
+      { name: '📚 VIEW ALL BOOKS', path: '/view-all-book' },
+      { name: '📦 STOCK AVAILABILITY', path: '/stock-avail' }
+    ];
+  }
+
+  return [];
+ }
+
+ ngOnInit() 
+ {
+  this.toggleDarkMode();
+ }
+
 
   toggleDarkMode() 
   {
