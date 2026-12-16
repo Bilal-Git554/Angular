@@ -2,10 +2,12 @@
 
  @if(!tableSwitch)
  {
-    <h1 class="text-white text-2xl mt-5">🗑️ DELETE BOOK</h1>
+    <h1 class="text-white text-2xl mt-5 mb-5">🗑️ DELETE BOOK</h1>
 
-  <div class="text-white">
-    <label>ENTER BOOK ID :</label>
+    <span class="text-red-500">* </span> <span class="text-white">Indicates Required Field</span>
+
+    <div class="text-white">
+    <label>ENTER BOOK ID :<span class="text-red-500">*</span></label>
     <input type="number" min="1" #deleteid="ngModel" name="delete_id" [(ngModel)] = "Book_Details.book_Id" required
     class="rounded-md w-90 border border-white p-3 mt-7 ml-10 mb-5 bg-gray-800 text-white"><br>
     @if(deleteid.dirty && !deleteid.valid)

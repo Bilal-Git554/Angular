@@ -3,12 +3,11 @@
          
     @if(!search)
     {
-        <div class=" text-white text-2xl mt-5">
-            <h1>🔎 SEARCH BOOK</h1>
-        </div>
-
+        <h1 class=" text-white text-2xl mt-5 mb-5">🔎 SEARCH BOOK</h1>
+  
+           <span class="text-red-500">* </span> <span class="text-white">Indicates Required Field</span>
       <div>
-        <label>ENTER BOOK ID :</label>
+        <label>ENTER BOOK ID :<span class="text-red-500">*</span></label>
         <input type="number" class="rounded-md w-90 border border-white p-3 mt-7 ml-10 mb-5
         bg-gray-800 text-white" formControlName="book_Id">
         <br>

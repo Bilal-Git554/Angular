@@ -16,9 +16,10 @@
           <h1 class="text-white text-2xl mt-5">➕ ADD YOUR BOOK CAREFULLY!</h1>
         </div> 
         <br>
+        <span class="text-red-500 mt-5">* </span> <span class="text-white">Indicates Required Field</span>
 
       <div>
-     <label>ENTER BOOK ID :</label>
+     <label>ENTER BOOK ID :<span class="text-red-500">*</span></label>
      <input type="number" name="book_Id" #bookid="ngModel" [(ngModel)]="Add_Book_Details.book_Id" required
       min="1"  class="rounded-md border border-white w-90 p-3 mt-7 ml-10 bg-gray-800 text-white">
       @if((bookid.dirty || add_book.submitted) && bookid.invalid)
@@ -30,7 +31,7 @@
      <br>
 
      <div>
-     <label>ENTER BOOK NAME :</label>
+     <label>ENTER BOOK NAME :<span class="text-red-500">*</span></label>
      <input type="text" name="book_Name" #bookname="ngModel" [(ngModel)]="Add_Book_Details.book_Name" required
      class="rounded-md border border-white w-90 p-3 mt-7 ml-10 bg-gray-800 text-white">
       @if((bookname.dirty || add_book.submitted) && bookname.invalid)
@@ -41,7 +42,7 @@
      <br>
 
      <div>
-     <label>ENTER AUTHOR NAME :</label>
+     <label>ENTER AUTHOR NAME :<span class="text-red-500">*</span></label>
      <input type="text" name="author_Name" #authorname="ngModel" [(ngModel)]="Add_Book_Details.author_Name" required
      class="rounded-md border border-white w-90 p-3 mt-7 ml-10 bg-gray-800 text-white">
       @if((authorname.dirty || add_book.submitted) && authorname.invalid)
@@ -52,7 +53,7 @@
      <br>
 
      <div>
-        <label class="text-white p-3">ABOUT BOOK :</label>
+        <label class="text-white p-3">ABOUT BOOK :<span class="text-red-500">*</span></label>
         <input name="about_Book" #aboutbook="ngModel" [(ngModel)]="Add_Book_Details.about_Book" required
           class="rounded-md border border-white w-90 p-3 mt-5 ml-10 bg-gray-800 text-white">       
        @if((aboutbook.dirty || add_book.submitted) && aboutbook.invalid)
@@ -63,7 +64,7 @@
      <br>
 
      <div>
-     <label>PUBLISHED DATE :</label>
+     <label>PUBLISHED DATE :<span class="text-red-500">*</span></label>
      <input type="date" name="published_Date" #published="ngModel" [(ngModel)]="Add_Book_Details.published_Date" required
      class="rounded-md border border-white w-90 p-3  ml-10 bg-gray-800 text-white">
       @if((published.dirty || add_book.submitted) && published.invalid)
@@ -74,7 +75,7 @@
      <br>
 
      <div>
-        <label>ENTER BOOK CATEGORY :</label>
+        <label>ENTER BOOK CATEGORY :<span class="text-red-500">*</span></label>
         <select name="category_Id" #category="ngModel" [(ngModel)]="Add_Book_Details.category_Id" required
         class="bg-gray-800 text-white w-90 p-3 ml-10 mt-7 rounded-md border border-white">
           <option [ngValue]="null">--SELECT BOOK CATEGORY--</option>
