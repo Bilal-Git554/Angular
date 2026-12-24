@@ -15,7 +15,6 @@ import { ResetPassword } from './reset-password/reset-password';
 import { Admin_Sign_In } from './admin_sign_in/admin_sign_in';
 import { Profile } from './profile/profile';
 import { resetPasswordGuard } from './Reset_Password-Guard/reset-password-guard';
-import { DeleteAccount } from './delete-account/delete-account';
 
 export const routes: Routes = [ 
     { path : '' , redirectTo : 'user_sign_in' , pathMatch : 'full' },
@@ -31,6 +30,5 @@ export const routes: Routes = [
     { path : 'search-book' , component : SearchBook, canActivate: [authGuard]  },
     { path : 'stock-avail' , component : StockAvail, canActivate: [authGuard]  },
     { path : 'view-all-book' , component : ViewAllBook, canActivate: [authGuard] },
-    { path : 'delete-account' , component : DeleteAccount, canActivate: [authGuard] },
     { path : '**' , component : InvalidComponent}
 ];

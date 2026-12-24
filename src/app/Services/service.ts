@@ -16,6 +16,7 @@ export class Service
   private admin_sign_in_Url = 'https://localhost:7250/api/User_Credentials_/admin';
   private forgotUrl = 'https://localhost:7250/api/User_Credentials_/forgot-password';
   private resetUrl = 'https://localhost:7250/api/User_Credentials_/reset-password';
+  private request_delete_account = 'https://localhost:7250/api/User_Credentials_/delete-account-request';
 
   private _stockApi = signal<Whole_Stock | null> (null);
   readonly stockApi = this._stockApi.asReadonly();
@@ -255,4 +256,10 @@ roleFinder()
 //For Role Based UI Manipulation
 //====================================================================================================================
 
+deleteAccount()
+{
+  return this.http.post(this.request_delete_account,{});
+}
+//For Account Deletion Request
+//====================================================================================================================
 }
