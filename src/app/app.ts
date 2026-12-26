@@ -29,6 +29,7 @@ export class App implements OnInit
     return [
       { name: 'WHO AM I ❓', path: '/profile' },
       { name: '🧑🏻‍💼👩🏻‍💼 ADD NEW ADMIN', path: '/admin_sign_in' },
+      { name: '✅ APPROVE ACCOUNT DELETION', path: '/approve-account-deletion' },
       { name: '➕ ADD BOOK', path: '/add-book' },
       { name: '✏ UPDATE BOOK', path: '/update-book' },
       { name: '🗑 DELETE BOOK', path: '/delete-book' },

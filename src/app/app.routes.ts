@@ -15,6 +15,7 @@ import { ResetPassword } from './reset-password/reset-password';
 import { Admin_Sign_In } from './admin_sign_in/admin_sign_in';
 import { Profile } from './profile/profile';
 import { resetPasswordGuard } from './Reset_Password-Guard/reset-password-guard';
+import { ApproveAccountDeletion } from './approve-account-deletion/approve-account-deletion';
 
 export const routes: Routes = [ 
     { path : '' , redirectTo : 'user_sign_in' , pathMatch : 'full' },
@@ -22,6 +23,7 @@ export const routes: Routes = [
     { path : 'forgot-password' , component : ForgotPassword },
     { path : 'reset-password' , component : ResetPassword, canActivate: [resetPasswordGuard] },
     { path : 'admin_sign_in' , component : Admin_Sign_In, canActivate: [authGuard] },
+    { path : 'approve-account-deletion' , component : ApproveAccountDeletion, canActivate: [authGuard] },
     { path : 'profile' , component : Profile, canActivate: [authGuard] },
     { path : 'add-book' , component : AddBook, canActivate: [authGuard] },
     { path : 'log-out' , component : LogOut, canActivate: [authGuard] },

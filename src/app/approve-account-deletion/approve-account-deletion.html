@@ -1,0 +1,28 @@
+<div>
+    <div>
+        <h1 class="text-center text-white text-2xl ">✅ APPROVE ACCOUNT DELETION REQUEST</h1>
+    </div>
+     <table class="text-white w-full text-center mt-5">
+        <thead>
+            <tr class="bg-slate-700">
+                <th class="border border-slate-600 p-3">EMAIL ADDRESS</th>
+                <th class="border border-slate-600 p-3">ROLE</th>
+                <th class="border border-slate-600 p-3">REQUESTED DATE</th>
+                <th class="border border-slate-600 p-3">REQUEST STATUS</th>
+                <th class="border border-slate-600 p-3">ACTIONS</th>
+            </tr>
+        </thead>
+        <tbody>
+               <tr class="hover:bg-slate-800">
+                    <td class="border border-slate-600 p-3">{{email_address}}</td>
+                    <td class="border border-slate-600 p-3">{{role}}</td>
+                    <td class="border border-slate-600 p-3">{{date | date:'dd-MM-yyyy'}}</td>
+                    <td class="border border-slate-600 p-3">{{status}}</td>
+                    <td class="border border-slate-600 p-3">
+                        <button class="bg-green-500 text-white px-4 py-2 hover:scale-105 rounded" (click)="approve()">APPROVE</button>
+                        <button class="bg-red-500 text-white px-4 py-2 ml-2 hover:scale-105 rounded"(click)="reject()">REJECT</button>
+                    </td>
+                </tr> 
+            </tbody>
+      </table>
+</div>
